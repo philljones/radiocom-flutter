@@ -16,6 +16,7 @@ jobs:
         with:
           flutter-version: '3.44.1'
           channel: 'stable'
+          cache: true
       - run: flutter pub get
       - run: flutter analyze lib test
       - run: flutter test --coverage
