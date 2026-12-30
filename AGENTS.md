@@ -41,6 +41,9 @@ behaviour. Apply it even to an initially small task when these risks arise.
 - If a narrow fix grows to hundreds of lines or spans unrelated components,
   pause, identify the smallest viable correction and justify any extra
   complexity. Count tests separately from production changes.
+- Apply the same proportionality assessment to investigation, validation
+  and elapsed time as to code changes. Technical progress alone does not
+  justify continuing an unnecessarily expensive approach.
 - Pause after two successive independent reviews with unresolved blockers,
   or immediately if a review fix causes a regression. Pending reviews and
   non-blocking comments do not count as rejections.
