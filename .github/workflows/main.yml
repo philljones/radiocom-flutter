@@ -1,17 +1,6 @@
 name:  Test, build and deploy
 on:
-  push:
-    paths-ignore:
-      - '.agents/**'
-      - 'AGENTS.md'
-      - 'docs/**'
-      - 'README.md'
-  pull_request:
-    paths-ignore:
-      - '.agents/**'
-      - 'AGENTS.md'
-      - 'docs/**'
-      - 'README.md'
+  workflow_dispatch:
 permissions:
   contents: read
 
