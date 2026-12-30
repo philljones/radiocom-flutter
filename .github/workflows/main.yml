@@ -1,5 +1,17 @@
 name:  Test, build and deploy
-on: [push,pull_request]
+on:
+  push:
+    paths-ignore:
+      - '.agents/**'
+      - 'AGENTS.md'
+      - 'docs/**'
+      - 'README.md'
+  pull_request:
+    paths-ignore:
+      - '.agents/**'
+      - 'AGENTS.md'
+      - 'docs/**'
+      - 'README.md'
 permissions:
   contents: read
 
