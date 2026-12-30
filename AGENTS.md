@@ -26,6 +26,29 @@ at the same verified Documentation `main` revision via GitHub or a local checkou
   requires separate authorisation. Preserve all review and deployment rules.
   Ordinary standalone work follows the existing repository workflow.
 
+## Doris engineering workflow
+
+Handle spelling, wording, formatting and other clearly scoped minor fixes
+directly without opening the skill.
+
+Use `doris-engineering-task` for substantial Doris reviews, migrations,
+multi-stage implementation and investigations that may change approved
+behaviour. Apply it even to an initially small task when these risks arise.
+
+- If audio timing is at risk, assess peak load and verify handoff continuity.
+- If a narrow fix grows to hundreds of lines or spans unrelated components,
+  pause, identify the smallest viable correction and justify any extra
+  complexity. Count tests separately from production changes.
+- Pause after two successive independent reviews with unresolved blockers,
+  or immediately if a review fix causes a regression. Pending reviews and
+  non-blocking comments do not count as rejections.
+
+If the skill is missing from the catalogue, report that and read the
+[workflow](.agents/skills/doris-engineering-task/SKILL.md) at the same
+repository revision. If the file is unavailable, apply the shared principles
+and local safeguards directly and identify any unverified steps. Never delay
+authorised urgent broadcast recovery because the skill is unavailable.
+
 ## Shared Doris engineering principles
 
 Before implementation or engineering review, read and apply the
