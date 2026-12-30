@@ -133,3 +133,5 @@ are satisfied. Otherwise identify completed portions and what remains
 blocked or unverified. Distinguish implementation, merge, activation
 and deployment in the report. Approval for one grants no additional
 authority for the others.
+
+[Source and update instructions](https://github.com/philljones/aber-radio-documentation#distributing-the-doris-engineering-skill)
