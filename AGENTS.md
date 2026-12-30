@@ -11,9 +11,11 @@ The release policy workflow uses `pull_request_target` only to inspect PR metada
 ## Parent feature branches
 
 When the user requests a parent feature branch or assigns work to one,
-use [doris-parent-feature](https://github.com/philljones/aber-radio-documentation/blob/main/.agents/skills/doris-parent-feature/SKILL.md).
-If absent from the skill catalogue, read the skill and its linked preflight
-at the same verified Documentation `main` revision via GitHub or a local checkout.
+use [doris-parent-feature](.agents/skills/doris-parent-feature/SKILL.md).
+If absent from the catalogue, read the local skill and its linked preflight
+at the same revision. If either file is missing, retrieve both from the same
+verified [Documentation main](https://github.com/philljones/aber-radio-documentation/tree/main/.agents/skills/doris-parent-feature)
+revision. Stop if the destination cannot be verified.
 
 - Create `codex/<feature>` from current `origin/dev` for integration only.
   Every task, including the first, gets a separate `codex/<feature>--<task>`

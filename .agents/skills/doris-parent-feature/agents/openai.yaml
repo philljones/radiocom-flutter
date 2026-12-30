@@ -1,0 +1,3 @@
+interface:
+  display_name: "Doris Parent Feature"
+  short_description: "Route each Doris task PR to its parent feature"
