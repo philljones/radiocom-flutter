@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doris Skill Creator"
+  short_description: "Create, test and roll out shared Doris skills"
+  default_prompt: "Use $doris-skill-creator to assess a proposed shared Doris skill and plan its pilot."
