@@ -38,3 +38,35 @@ jobs:
           payload = skill.read_bytes() + b"\0" + sections[0].strip().encode()
           if sha256(payload).hexdigest() != pin.read_text().strip():
               raise SystemExit("Doris skill or instructions differ from the approved version. Sync from Documentation.")
+
+      - name: Verify the parent skill and PR destination rules
+        shell: python -I {0}
+        run: |
+          from hashlib import sha256
+          from pathlib import Path
+          import re
+          from textwrap import dedent
+
+          def read(path):
+              if not path.is_file() or path.resolve() != path.absolute():
+                  raise SystemExit(f"Missing or linked file: {path}")
+              return path.read_bytes()
+
+          root = Path(".agents/skills/doris-parent-feature")
+          files = ("SKILL.md", "agents/openai.yaml", "scripts/check_parent.py", "scripts/test_check_parent.py")
+          parts = [read(root / name) for name in files]
+          agents = read(Path("AGENTS.md")).decode()
+          blocks = re.findall(r"^## Parent feature branches\n.*?(?=^## |\Z)", agents, re.M | re.S)
+          if len(blocks) != 1 or ".agents/skills/doris-parent-feature/SKILL.md" not in blocks[0]:
+              raise SystemExit("Missing or ambiguous parent skill instructions")
+          digest = sha256(b"\0".join([*parts, blocks[0].strip().encode()])).hexdigest()
+          if digest != read(Path(".agents/doris-parent-feature.sha256")).decode().strip():
+              raise SystemExit("Parent skill or instructions differ from the approved version")
+
+          preflight = parts[2].decode().split("def check(", 1)[1].split("def main(", 1)[0].strip()
+          policy = read(Path(".github/workflows/doris-parent.yml")).decode()
+          inline = dedent(policy.split("run: |\n", 1)[1]).split("def check(", 1)[1].split("with open(", 1)[0].strip()
+          if preflight != inline:
+              raise SystemExit("Parent preflight and PR destination rules disagree")
+      - name: Test parent routing with a temporary Git origin
+        run: python3 -B .agents/skills/doris-parent-feature/scripts/test_check_parent.py
