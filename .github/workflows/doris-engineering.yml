@@ -1,0 +1,40 @@
+name: Doris engineering skill
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the pinned workflow and instructions
+        shell: python -I {0}
+        run: |
+          from hashlib import sha256
+          from pathlib import Path
+          import re
+
+          name = "doris-engineering-task"
+          skill = Path(".agents/skills") / name / "SKILL.md"
+          pin = Path(".agents/doris-engineering.sha256")
+          for file in (skill, pin, Path("AGENTS.md")):
+              if not file.is_file() or file.resolve() != file.absolute():
+                  raise SystemExit(f"Missing or linked file: {file}")
+
+          agents = Path("AGENTS.md").read_text(encoding="utf-8")
+          sections = re.findall(r"^## Doris engineering workflow\n.*?(?=^## |\Z)", agents, re.M | re.S)
+          if len(sections) != 1 or f"Use `{name}`" not in sections[0]:
+              raise SystemExit("Missing or ambiguous Doris instructions in AGENTS.md")
+
+          payload = skill.read_bytes() + b"\0" + sections[0].strip().encode()
+          if sha256(payload).hexdigest() != pin.read_text().strip():
+              raise SystemExit("Doris skill or instructions differ from the approved version. Sync from Documentation.")
