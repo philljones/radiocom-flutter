@@ -3,7 +3,8 @@ on: [push,pull_request]
 jobs:
   test:
     name: run unit test and perform code coverage
-    runs-on: macos-latest
+    # Use the Intel pool for development while hosted Arm64 runners are congested.
+    runs-on: ${{ (github.base_ref == 'dev' || github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/heads/codex/')) && 'macos-26-intel' || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v1
       - uses: subosito/flutter-action@v2
